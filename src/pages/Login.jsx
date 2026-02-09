@@ -46,18 +46,20 @@ const Login = () => {
   }
 
   return (
-    <div className="auth-page">
+    /* BACKGROUND COLOR YAHAN CHANGE KIYA HAI (Light Simple Background) */
+    <div className="auth-page" style={{ backgroundColor: '#f0f2f5', minHeight: '100vh', display: 'flex', alignItems: 'center' }}>
       <div className="container">
-        <div className="auth-card">
+        <div className="auth-card" style={{ backgroundColor: '#ffffff', borderRadius: '15px', padding: '40px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
           <div className="row g-4">
             <div className="col-lg-6">
-              <div className="auth-logo" onClick={() => navigate('/')} style={{cursor: 'pointer'}}>
-                <FaShieldAlt className="logo-icon-auth" />
-                <span className="logo-text-auth">TinyGuard</span>
+              <div className="auth-logo" onClick={() => navigate('/')} style={{cursor: 'pointer', marginBottom: '20px'}}>
+                <FaShieldAlt className="logo-icon-auth" style={{ color: '#ff4757', fontSize: '2rem' }} />
+                <span className="logo-text-auth" style={{ fontWeight: 'bold', fontSize: '1.5rem', marginLeft: '10px' }}>TinyGuard</span>
               </div>
 
-              <h1 className="auth-title">Welcome Back to TinyGuard</h1>
-              <p className="auth-subtitle">Sign in to view your child's schedule and stay on track.</p>
+              {/* UPDATED HEADLINE */}
+              <h1 className="auth-title" style={{ fontSize: '2rem', fontWeight: '800', marginBottom: '10px' }}>Access Your TinyGuard Portal</h1>
+              <p className="auth-subtitle" style={{ color: '#666', marginBottom: '30px' }}>Enter your details to manage your child's safety and schedule.</p>
 
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
@@ -68,6 +70,7 @@ const Login = () => {
                     value={formData.email}
                     onChange={handleChange}
                     className="form-control auth-input"
+                    style={{ padding: '12px', borderRadius: '8px' }}
                     required
                   />
                 </div>
@@ -80,33 +83,47 @@ const Login = () => {
                     value={formData.password}
                     onChange={handleChange}
                     className="form-control auth-input"
+                    style={{ padding: '12px', borderRadius: '8px' }}
                     required
                   />
                 </div>
 
                 <div className="text-end mb-3">
-                  <a href="#forgot" className="text-primary text-decoration-none">Forgot Password?</a>
+                  <a href="#forgot" className="text-primary text-decoration-none" style={{ fontSize: '0.9rem' }}>Forgot Password?</a>
                 </div>
 
-                <button type="submit" className="btn btn-teal w-100 btn-auth mb-3" disabled={loading}>
+                {/* BUTTON COLOR (Vibrant Red-Orange) */}
+                <button 
+                  type="submit" 
+                  className="btn w-100 mb-3" 
+                  disabled={loading}
+                  style={{ 
+                    backgroundColor: '#ff4757', 
+                    color: '#fff', 
+                    fontWeight: 'bold', 
+                    padding: '12px', 
+                    borderRadius: '8px', 
+                    border: 'none' 
+                  }}
+                >
                   {loading ? 'Logging in...' : 'Log In'}
                 </button>
 
-                <p className="text-center text-muted">
-                  Don't have an account? <span className="text-primary" style={{cursor: 'pointer'}} onClick={() => navigate('/register')}>Sign Up Free</span>
+                <p className="text-center text-muted" style={{ fontSize: '0.9rem' }}>
+                  Don't have an account? <span className="text-primary" style={{cursor: 'pointer', fontWeight: 'bold'}} onClick={() => navigate('/register')}>Sign Up Free</span>
                 </p>
               </form>
             </div>
 
-            <div className="col-lg-6">
+            <div className="col-lg-6 d-none d-lg-block">
               <div style={{
-                width: '450px',
-                height: '450px',
+                width: '400px',
+                height: '400px',
                 borderRadius: '50%',
                 overflow: 'hidden',
-                margin: '0 auto 30px',
-                boxShadow: '0 15px 40px rgba(0,0,0,0.15)',
-                position: 'relative'
+                margin: '0 auto',
+                boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
+                border: '5px solid #fff'
               }}>
                 <img 
                   src="\images\mother-baby.jpeg" 
